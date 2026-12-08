@@ -1,0 +1,50 @@
+---
+title: "What Follows an Unexpected Quarter-Point Rate Rise?"
+subtitle: "A Bayesian SVAR links slower growth to an inflation puzzle under explicit identification assumptions."
+author: "Yixuan Wang"
+date: "2026-12-08"
+categories: [Bayesian Analysis, Macroeconomics, MCMC]
+image: results/responses.svg
+---
+
+An interest-rate rise can reflect an economy already heating up. To ask what monetary tightening itself does, we need to distinguish the policy surprise from the developments that prompted it. After an unexpected **0.25-percentage-point rate increase**, how do U.S. growth and inflation evolve over the following three years?
+
+## Start with three quarterly variables
+
+I estimate a Bayesian structural vector autoregression using **192 quarters, 1960Q1–2007Q4**. FRED supplies real GDP, the seasonally adjusted Consumer Price Index, and the effective federal funds rate. Monthly CPI levels and rates are averaged within each quarter. Growth and inflation are **400 times the quarterly log change** in GDP and CPI. The interest rate stays in percent.
+
+![Figure 1. GDP growth and CPI inflation are annualized quarterly changes. The funds rate is a quarterly average. These are the observed series used in estimation.](results/data.svg)
+
+I use a fixed historical window ending in 2007. It spans different regimes, and the downloaded data include subsequent revisions. Each equation uses an intercept and **two lags of all three variables**, giving 21 regression coefficients. Lag length is fixed for this illustration.
+
+## Identification gives the surprise its meaning
+
+A reduced-form VAR predicts each variable from its history, but its residuals mix economic shocks. Many different shock combinations can generate the same residual covariance. Economic restrictions are needed to label one component a monetary-policy surprise.
+
+My baseline orders **growth, inflation, then the rate**. A Cholesky decomposition implements the assumption that policy can respond within the quarter to growth and inflation, while those variables respond to the policy shock only from the next quarter onward. Their zero impact responses are imposed by this ordering. Each draw’s rate surprise is normalized to **+0.25 percentage points**. This is a one-time innovation with subsequent endogenous responses.
+
+## Combine prior beliefs with the data
+
+After standardizing variables, I use normal shrinkage priors centered at zero for lag coefficients, with tighter spread at longer lags, and an inverse-Wishart covariance prior. These choices regularize a small multivariate model. The likelihood evaluates how well a parameter set explains the observed quarterly movements. The posterior combines that likelihood with the prior.
+
+A **Gibbs MCMC sampler** alternates between coefficient draws conditional on the covariance and covariance draws conditional on the coefficients. The conditional distributions are tractable here. Cycling through them explores the joint posterior without evaluating a high-dimensional parameter grid. Analytic posterior means provide an independent check on this conjugate implementation.
+
+![Figure 2. Two representative traces from four chains. Every tenth retained draw is displayed; all retained draws enter diagnostics and economic summaries.](results/chains.svg)
+
+I run **four chains**, discard **1,000 warm-up iterations per chain**, and retain **3,000 each**, totaling **12,000 draws**. Across 63 stochastic coefficients, covariance elements and impulse responses, the largest rank-normalized split R-hat is **1.001** and the smallest bulk effective sample size is **10,574**. Tail ESS exceeds **11,051**. These checks support numerical mixing. They cannot validate the economic restrictions.
+
+## The response includes a price puzzle
+
+![Figure 3. Blue lines are baseline posterior medians with pointwise 95% credible bands. Dashed orange lines show medians under rate-first identification. All shocks raise the rate by 0.25 percentage points on impact.](results/responses.svg)
+
+At four quarters, the baseline median growth response is **-0.055 percentage points**, with a 95% credible interval of **[-0.094, -0.017]**. This measures the annualized growth-rate response. The rate remains about **0.151 points** above its baseline.
+
+Inflation rises by **0.051 points**, with interval **[0.004, 0.098]**. This resembles the documented *price puzzle*. Dallas Fed research discusses how policy responses to inflationary information can complicate shock identification. Our three-variable model omits forecasts and other information policymakers may observe. That is a possible limitation, not a mechanism established by this exercise. [Dallas Fed study](https://www.dallasfed.org/~/media/documents/research/er/1994/er9404b.pdf)
+
+Putting the rate first permits immediate growth and inflation responses while restricting policy’s contemporaneous reaction to them. The one-year median inflation response becomes **0.109 points**. The same reduced-form posterior therefore produces a different structural interpretation.
+
+The credible bands describe parameter uncertainty conditional on the chosen model, prior and identification. About **0.12%** of draws are dynamically unstable; all remain in these finite-horizon summaries. Good MCMC diagnostics leave the price puzzle unresolved. This model associates the identified tightening with slower growth, while its inflation response motivates checking richer information and alternative identification before drawing policy conclusions.
+
+## Sources and replication
+
+Data: BEA [real GDP, GDPC1](https://fred.stlouisfed.org/series/GDPC1), BLS [CPI, CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL), and Federal Reserve Board [funds rate, FEDFUNDS](https://fred.stlouisfed.org/series/FEDFUNDS), retrieved through FRED. Diagnostics follow [Stan’s posterior-analysis guidance](https://mc-stan.org/docs/reference-manual/analysis.html). [Code, frozen data, posterior draws, diagnostics and replication instructions](https://github.com/ywang818-max/website/tree/main/blog/posts/post11).

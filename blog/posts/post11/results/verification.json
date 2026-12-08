@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "quarterly_rows_independently_checked": 192,
+  "positive_definite_covariances_checked": 12000,
+  "analytic_moments_checked": 27,
+  "companion_power_cases": 100,
+  "irf_interval_rows_checked": 78,
+  "rank_rhat_quantities_checked": 3,
+  "maximum_analytic_mean_error_mcse": 1.9266521348091832
+}

@@ -1,0 +1,114 @@
+{
+  "question": "What follows an unexpected quarter-point monetary tightening?",
+  "first_quarter": "1960Q1",
+  "last_quarter": "2007Q4",
+  "observations": 192,
+  "lags": 2,
+  "coefficients": 21,
+  "chains": 4,
+  "warmup_per_chain": 1000,
+  "retained_per_chain": 3000,
+  "total_retained": 12000,
+  "maximum_rank_split_rhat": 1.0008092016368424,
+  "minimum_bulk_ess": 10573.886583475514,
+  "minimum_tail_ess": 11051.290431319821,
+  "unstable_draw_share": 0.0011666666666666668,
+  "maximum_analytic_mean_error_mcse": 1.9266521348091832,
+  "responses_h4": [
+    {
+      "identification": "Rate last",
+      "horizon_quarters": 4,
+      "variable": "Real GDP growth",
+      "median": -0.05528113281471961,
+      "lower95": -0.09362013304119152,
+      "upper95": -0.016688982486015455,
+      "probability_negative": 0.9975833333333334
+    },
+    {
+      "identification": "Rate last",
+      "horizon_quarters": 4,
+      "variable": "CPI inflation",
+      "median": 0.05118902898178118,
+      "lower95": 0.003653284745941374,
+      "upper95": 0.09765765887830813,
+      "probability_negative": 0.019
+    },
+    {
+      "identification": "Rate last",
+      "horizon_quarters": 4,
+      "variable": "Federal funds rate",
+      "median": 0.15065933209408666,
+      "lower95": 0.1106073264836772,
+      "upper95": 0.19763165040302969,
+      "probability_negative": 0.0
+    }
+  ],
+  "responses_h8": [
+    {
+      "identification": "Rate last",
+      "horizon_quarters": 8,
+      "variable": "Real GDP growth",
+      "median": -0.03709075267330762,
+      "lower95": -0.0677287378297642,
+      "upper95": -0.010193343412275749,
+      "probability_negative": 0.9953333333333333
+    },
+    {
+      "identification": "Rate last",
+      "horizon_quarters": 8,
+      "variable": "CPI inflation",
+      "median": 0.03354110560127778,
+      "lower95": -0.020419219998800205,
+      "upper95": 0.09081080368502445,
+      "probability_negative": 0.10533333333333333
+    },
+    {
+      "identification": "Rate last",
+      "horizon_quarters": 8,
+      "variable": "Federal funds rate",
+      "median": 0.09091132193058042,
+      "lower95": 0.03826992772378256,
+      "upper95": 0.15821444994611142,
+      "probability_negative": 0.0006666666666666666
+    }
+  ],
+  "alternative_impact": [
+    {
+      "identification": "Rate first",
+      "horizon_quarters": 0,
+      "variable": "Real GDP growth",
+      "median": 0.16238319719045985,
+      "lower95": 0.06187703440492551,
+      "upper95": 0.26747699197634894,
+      "probability_negative": 0.0006666666666666666
+    },
+    {
+      "identification": "Rate first",
+      "horizon_quarters": 0,
+      "variable": "CPI inflation",
+      "median": 0.12127182162397615,
+      "lower95": 0.06582584536800594,
+      "upper95": 0.17679866505512967,
+      "probability_negative": 8.333333333333333e-05
+    },
+    {
+      "identification": "Rate first",
+      "horizon_quarters": 0,
+      "variable": "Federal funds rate",
+      "median": 0.25,
+      "lower95": 0.24999999999999997,
+      "upper95": 0.25,
+      "probability_negative": 0.0
+    }
+  ],
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "pandas": "2.2.3",
+    "arviz": "0.22.0"
+  },
+  "input_hashes": {
+    "monthly.csv": "3fb26d22f9f565cd52fce7dd1fdcaa961312899d3b4a93dea5fbe55ab26699fd",
+    "quarterly.csv": "3e4f0ad11f91b2cede63c23d130c20af4452e313ef2c8d53fed0ba4d9a09732f"
+  }
+}

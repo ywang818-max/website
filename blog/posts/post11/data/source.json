@@ -1,0 +1,15 @@
+{
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1,CPIAUCSL,FEDFUNDS&cosd=1959-01-01&coed=2007-12-31",
+  "retrieved_utc": "2026-12-08T10:45:24.484902+00:00",
+  "archive_sha256": "5544c8b5c4294eb871bdf4187ca6517f5f340915a409494c6eeb4c84d014a59d",
+  "series": [
+    {
+      "file": "monthly.csv",
+      "sha256": "3fb26d22f9f565cd52fce7dd1fdcaa961312899d3b4a93dea5fbe55ab26699fd"
+    },
+    {
+      "file": "quarterly.csv",
+      "sha256": "3e4f0ad11f91b2cede63c23d130c20af4452e313ef2c8d53fed0ba4d9a09732f"
+    }
+  ]
+}

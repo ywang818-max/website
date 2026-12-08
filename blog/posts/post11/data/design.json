@@ -1,0 +1,20 @@
+{
+  "seed": 20261208,
+  "first_estimation_quarter": "1960Q1",
+  "last_estimation_quarter": "2007Q4",
+  "lags": 2,
+  "variables": ["Real GDP growth", "CPI inflation", "Federal funds rate"],
+  "growth_inflation_transform": "400 times quarter-to-quarter log difference, after averaging monthly CPI levels within quarter",
+  "rate_transform": "mean of three monthly federal funds rates within quarter",
+  "shock_percentage_points": 0.25,
+  "irf_horizon_quarters": 12,
+  "chains": 4,
+  "warmup": 1000,
+  "retained_per_chain": 3000,
+  "prior_lag_sd": 0.5,
+  "prior_intercept_variance": 10,
+  "prior_inverse_wishart_df": 5,
+  "identification": "recursive growth, inflation, rate; orthogonal unit-variance shocks",
+  "sensitivity_order": [2, 0, 1],
+  "stability_filter": false
+}
