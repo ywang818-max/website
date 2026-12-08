@@ -1,0 +1,76 @@
+{
+  "question": "Can day-ahead bike rental forecasts beat the same weekday last week?",
+  "annual_mean_count": {
+    "2011": 3405.7616438356163,
+    "2012": 5599.934426229508
+  },
+  "training_max_count": 6043.0,
+  "test_max_count": 8714.0,
+  "raw_days": 731,
+  "training_days": 337,
+  "test_days": 366,
+  "warmup_days_removed": 28,
+  "chosen_model_from_cv": "Ridge",
+  "selected_parameters": {
+    "Ridge": {
+      "alpha": 10
+    },
+    "Random forest": {
+      "max_depth": null,
+      "min_samples_leaf": 10
+    }
+  },
+  "selected_cv_mae": {
+    "Ridge": 668.1493459064536,
+    "Random forest": 789.8073530399057
+  },
+  "baseline_cv_mae": 923.2166666666667,
+  "metrics": [
+    {
+      "model": "Last week",
+      "mae": 1110.396174863388,
+      "rmse": 1561.849883112026,
+      "mean_error": 2.4945355191256833,
+      "p90_absolute_error": 2485.0
+    },
+    {
+      "model": "Ridge",
+      "mae": 869.0710756836343,
+      "rmse": 1123.7138187574685,
+      "mean_error": -256.85945360708143,
+      "p90_absolute_error": 1742.921905247339
+    },
+    {
+      "model": "Random forest",
+      "mae": 1957.9105271638668,
+      "rmse": 2249.0158883957665,
+      "mean_error": -1738.7975644315568,
+      "p90_absolute_error": 3401.8865350898595
+    }
+  ],
+  "mae_difference_vs_last_week": -241.3250991797538,
+  "paired_block_ci95": [
+    -367.59100667644185,
+    -120.756357370849
+  ],
+  "top_importance": {
+    "feature_group": "Recent rental counts",
+    "mean": 674.9397689843129,
+    "std": 44.56662475359136,
+    "min": 570.001688694714,
+    "max": 743.5960671128219
+  },
+  "worst_day": {
+    "date": "2012-10-29",
+    "actual": 22.0,
+    "prediction": 5449.333391061403,
+    "absolute_error": 5427.333391061403
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "pandas": "2.2.3",
+    "sklearn": "1.7.2"
+  },
+  "source_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be"
+}

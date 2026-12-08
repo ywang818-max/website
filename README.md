@@ -58,3 +58,7 @@ Install `blog/posts/post8/code/requirements.txt`, then run `python3 blog/posts/p
 ## Blog 9
 
 [Stock prediction article](https://ywang818-max.github.io/website/blog/posts/post9/) · [Code, frozen data and replication instructions](blog/posts/post9/README.md).
+
+## Blog 10
+
+[Day-ahead bike-demand article](https://ywang818-max.github.io/website/blog/posts/post10/) · [Code, frozen data and replication instructions](blog/posts/post10/README.md).

@@ -1,0 +1,17 @@
+{
+  "task": "One-day-ahead total system rentals at the end of the preceding day",
+  "seed": 20261207,
+  "training_year": 2011,
+  "test_year": 2012,
+  "cv_splits": 3,
+  "cv_validation_days": 60,
+  "selection_metric": "MAE",
+  "ridge_alpha": [0.1, 1, 10, 100],
+  "forest_max_depth": [4, null],
+  "forest_min_samples_leaf": [2, 10],
+  "forest_trees": 300,
+  "permutation_repeats": 30,
+  "bootstrap_repeats": 2000,
+  "bootstrap_block_days": 7,
+  "nonnegative_predictions": true
+}

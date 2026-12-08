@@ -1,0 +1,50 @@
+---
+title: "Can Tomorrow’s Bike Demand Beat a Last-Week Guess?"
+subtitle: "A year held out for testing favors a regularized linear model over a random forest."
+author: "Yixuan Wang"
+date: "2026-12-07"
+categories: [Machine Learning, Forecasting, Transportation]
+image: results/accuracy.svg
+---
+
+A bike-share operator needs an estimate of tomorrow’s rentals before the day begins. A reasonable starting point is the number rented on the same weekday last week. Can machine learning improve that guess enough to help plan system-wide staffing and availability?
+
+I test that question using **731 daily Capital Bikeshare records from Washington, D.C., during 2011–2012**, distributed by UCI. The outcome is total daily rentals. A rental count measures trips, so the forecast informs overall demand planning. Station-by-station bicycle placement would require location-level data.
+
+## Keep tomorrow out of the inputs
+
+The prediction is made after the preceding day closes. Inputs include yesterday’s and last week’s rental counts, trailing seven- and 28-day averages, yesterday’s temperature, humidity and wind, plus tomorrow’s known calendar. An annual seasonal cycle and elapsed-time variable allow broader patterns.
+
+Current-day casual and registered rental counts add up to the target and would reveal the answer. I exclude them and use only lagged weather observations. This makes sudden weather changes harder to anticipate, but preserves the information available when the forecast is made. After the 28-day warm-up, **337 days in 2011** remain for training. **All 366 days of 2012** form the final test.
+
+Within 2011, three expanding-window validation splits each predict the following 60 days. Scaling is fitted separately inside each training fold. I compare **ridge regression**, which shrinks linear coefficients, and a **random forest**, which averages decision trees. Four penalty strengths are tested for ridge, and four depth/leaf-size combinations for the forest. The simple benchmark repeats last week’s count.
+
+Validation selects ridge with penalty **10** and a 300-tree forest with unrestricted depth and at least **10 observations per leaf**. Ridge also wins the model choice before the 2012 test. Both algorithms are then fitted on all available 2011 training days and kept fixed. During testing, observed counts become available for the following day’s inputs, matching daily one-step forecasting.
+
+## The simpler model predicted better
+
+![Figure 1. Both measures cover the same 366 test days. Lower is better. RMSE gives larger misses more weight.](results/accuracy.svg)
+
+Ridge’s average absolute error is **869 rentals per day**, compared with **1,110** for last week’s count and **1,958** for the forest. That is a **21.7% reduction** against the benchmark. Ridge also has the lowest root mean squared error, **1,124 rentals**.
+
+A paired seven-day block bootstrap puts ridge’s average improvement over the benchmark at roughly **121–368 rentals per day** in this test year. Resampling consecutive blocks allows nearby forecast errors to move together. This approximate interval describes uncertainty within the historical comparison.
+
+![Figure 2. Each point is one test day. The dashed diagonal marks an exact forecast. The highlighted date is ridge’s largest absolute miss across the full year.](results/forecast_errors.svg)
+
+The forest underpredicts busy days. Its average signed error is **-1,739 rentals**, while daily demand rises from about **3,406 in 2011 to 5,600 in 2012**. Trees average outcomes in their training leaves, which limits extrapolation into a busier period.
+
+Ridge also has substantial failures. On **October 29, 2012**, it predicts about **5,449 rentals** when the observed count is **22**. Recent demand alone gives little warning of that abrupt collapse. An average error improvement leaves room for severe daily planning mistakes.
+
+## What did ridge learn?
+
+![Figure 3. Each feature group is shuffled jointly across test days 30 times. Bars show the mean increase in ridge’s absolute error. Whiskers show one standard deviation across shuffles, rather than confidence intervals.](results/importance.svg)
+
+Shuffling the four recent-demand inputs together increases error by about **675 rentals per day**. Annual season is the next-largest source of predictive information. Yesterday’s weather and calendar day type add much less under this diagnostic.
+
+These are measures of model reliance. Correlated inputs can substitute for each other, and shuffling can produce unusual combinations. The results describe prediction associations rather than the causal effects of changing demand or weather.
+
+I would choose **ridge** for a monitored day-ahead trial because training-period validation selected it and the untouched test supports that choice. It improves on a credible benchmark with transparent inputs. Operational use would still need checks on extreme-day errors, recent data, and forecast-weather or event information. A system-wide demand forecast is a planning input whose value ultimately depends on the decisions it improves.
+
+## Sources and replication
+
+Data and documentation are available from [UCI Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset), DOI [10.24432/C5W894](https://doi.org/10.24432/C5W894). Dataset publication: Hadi Fanaee-T and João Gama, [“Event labeling combining ensemble detectors and background knowledge”](https://doi.org/10.1007/s13748-013-0040-3). Methods follow [time-ordered validation](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) and [permutation importance](https://scikit-learn.org/stable/modules/permutation_importance.html). [Code, frozen data, full tuning results, and replication instructions](https://github.com/ywang818-max/website/tree/main/blog/posts/post10).

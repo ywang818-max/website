@@ -1,0 +1,9 @@
+candidate_id,model,parameters,cv_mae
+0,Ridge,"{""alpha"": 0.1}",733.3328603815484
+1,Ridge,"{""alpha"": 1}",681.0933459414426
+2,Ridge,"{""alpha"": 10}",668.1493459064536
+3,Ridge,"{""alpha"": 100}",676.0580550172757
+4,Random forest,"{""max_depth"": 4, ""min_samples_leaf"": 2}",830.335427160857
+5,Random forest,"{""max_depth"": 4, ""min_samples_leaf"": 10}",795.7743752305136
+6,Random forest,"{""max_depth"": null, ""min_samples_leaf"": 2}",835.8522967646037
+7,Random forest,"{""max_depth"": null, ""min_samples_leaf"": 10}",789.8073530399057

@@ -1,0 +1,151 @@
+model,feature_group,repeat,mae_increase
+Ridge,Recent rental counts,1,663.6256496359933
+Ridge,Recent rental counts,2,670.9686441582567
+Ridge,Recent rental counts,3,715.7125862206976
+Ridge,Recent rental counts,4,635.2272797798112
+Ridge,Recent rental counts,5,697.612412819441
+Ridge,Recent rental counts,6,664.9994037777856
+Ridge,Recent rental counts,7,743.5960671128219
+Ridge,Recent rental counts,8,703.3905594104692
+Ridge,Recent rental counts,9,606.4760912831287
+Ridge,Recent rental counts,10,700.9355001684307
+Ridge,Recent rental counts,11,701.4675401787104
+Ridge,Recent rental counts,12,635.6250843648895
+Ridge,Recent rental counts,13,709.3713494823251
+Ridge,Recent rental counts,14,586.1409124317163
+Ridge,Recent rental counts,15,570.001688694714
+Ridge,Recent rental counts,16,735.8583647750529
+Ridge,Recent rental counts,17,730.0291657554405
+Ridge,Recent rental counts,18,702.6226049529464
+Ridge,Recent rental counts,19,681.6884431164476
+Ridge,Recent rental counts,20,690.8593128241998
+Ridge,Recent rental counts,21,732.3271364191528
+Ridge,Recent rental counts,22,715.3504361424712
+Ridge,Recent rental counts,23,613.8258979604418
+Ridge,Recent rental counts,24,665.4165122009397
+Ridge,Recent rental counts,25,632.724920330156
+Ridge,Recent rental counts,26,694.0551035998951
+Ridge,Recent rental counts,27,679.6966896689653
+Ridge,Recent rental counts,28,672.4713280782466
+Ridge,Recent rental counts,29,638.0517970257765
+Ridge,Recent rental counts,30,658.064587160063
+Ridge,Yesterday weather,1,8.376848535755016
+Ridge,Yesterday weather,2,11.128803308037618
+Ridge,Yesterday weather,3,11.11350952217083
+Ridge,Yesterday weather,4,11.42517889270755
+Ridge,Yesterday weather,5,11.740064951698969
+Ridge,Yesterday weather,6,6.0038969661404735
+Ridge,Yesterday weather,7,7.376012256535546
+Ridge,Yesterday weather,8,7.68089050792355
+Ridge,Yesterday weather,9,5.831956722097175
+Ridge,Yesterday weather,10,20.07966209856977
+Ridge,Yesterday weather,11,14.597424013823911
+Ridge,Yesterday weather,12,9.809114068277381
+Ridge,Yesterday weather,13,12.231977428921937
+Ridge,Yesterday weather,14,6.095101637305561
+Ridge,Yesterday weather,15,6.416730017589089
+Ridge,Yesterday weather,16,4.062103506840231
+Ridge,Yesterday weather,17,9.317652617938393
+Ridge,Yesterday weather,18,13.14970773141772
+Ridge,Yesterday weather,19,8.06150963798882
+Ridge,Yesterday weather,20,9.617605802389335
+Ridge,Yesterday weather,21,4.1742484941448765
+Ridge,Yesterday weather,22,-2.3260959131554273
+Ridge,Yesterday weather,23,21.741616466751907
+Ridge,Yesterday weather,24,10.381901748239557
+Ridge,Yesterday weather,25,0.5517414377929981
+Ridge,Yesterday weather,26,2.3300945038281498
+Ridge,Yesterday weather,27,21.39111086839864
+Ridge,Yesterday weather,28,12.145740279769484
+Ridge,Yesterday weather,29,5.6764515207061095
+Ridge,Yesterday weather,30,13.046376529891631
+Ridge,Annual season,1,219.86776560416752
+Ridge,Annual season,2,180.8929826304627
+Ridge,Annual season,3,170.53102039698592
+Ridge,Annual season,4,173.5809243250303
+Ridge,Annual season,5,183.5598115286898
+Ridge,Annual season,6,171.57384892888376
+Ridge,Annual season,7,158.7719571201808
+Ridge,Annual season,8,168.33092349259528
+Ridge,Annual season,9,162.20456985233977
+Ridge,Annual season,10,139.2231894981436
+Ridge,Annual season,11,172.0070896485645
+Ridge,Annual season,12,166.59908723548892
+Ridge,Annual season,13,168.91700495775194
+Ridge,Annual season,14,135.1187235002118
+Ridge,Annual season,15,167.87050605094123
+Ridge,Annual season,16,187.94822924998152
+Ridge,Annual season,17,167.73707455908902
+Ridge,Annual season,18,172.27792211227802
+Ridge,Annual season,19,151.23455919398634
+Ridge,Annual season,20,181.72511602219356
+Ridge,Annual season,21,157.15320538936362
+Ridge,Annual season,22,194.70942634835274
+Ridge,Annual season,23,164.98328184148386
+Ridge,Annual season,24,190.4140417614542
+Ridge,Annual season,25,169.22613802259752
+Ridge,Annual season,26,192.840040700077
+Ridge,Annual season,27,182.22508008306477
+Ridge,Annual season,28,210.04372674143792
+Ridge,Annual season,29,147.57497511338192
+Ridge,Annual season,30,164.52452382654178
+Ridge,Calendar day type,1,4.268492159135008
+Ridge,Calendar day type,2,5.8285079372304835
+Ridge,Calendar day type,3,-5.365829696037849
+Ridge,Calendar day type,4,2.8922617986920613
+Ridge,Calendar day type,5,-0.893754506337018
+Ridge,Calendar day type,6,2.327595296287427
+Ridge,Calendar day type,7,2.8184777529620533
+Ridge,Calendar day type,8,8.089568649343619
+Ridge,Calendar day type,9,13.00797669891972
+Ridge,Calendar day type,10,2.627914745890507
+Ridge,Calendar day type,11,2.2629710555781912
+Ridge,Calendar day type,12,1.9245080841208164
+Ridge,Calendar day type,13,9.310338133448454
+Ridge,Calendar day type,14,8.398435210268872
+Ridge,Calendar day type,15,6.949273243526932
+Ridge,Calendar day type,16,5.484425899663279
+Ridge,Calendar day type,17,12.85978917986995
+Ridge,Calendar day type,18,5.119490430374185
+Ridge,Calendar day type,19,-1.476850647540573
+Ridge,Calendar day type,20,9.577465730890253
+Ridge,Calendar day type,21,-2.716490747912644
+Ridge,Calendar day type,22,3.7571126144055143
+Ridge,Calendar day type,23,7.636272477971261
+Ridge,Calendar day type,24,13.456625270620634
+Ridge,Calendar day type,25,10.634852483651343
+Ridge,Calendar day type,26,-0.1684521831953134
+Ridge,Calendar day type,27,4.5276331922361805
+Ridge,Calendar day type,28,10.04997938556835
+Ridge,Calendar day type,29,2.2591383017237376
+Ridge,Calendar day type,30,4.3876992565534465
+Ridge,Elapsed time,1,0.6908177198184831
+Ridge,Elapsed time,2,-0.7114143493913616
+Ridge,Elapsed time,3,1.6880283811833579
+Ridge,Elapsed time,4,4.930644824809406
+Ridge,Elapsed time,5,-1.0917593210510859
+Ridge,Elapsed time,6,-4.856380365210953
+Ridge,Elapsed time,7,5.338620788707317
+Ridge,Elapsed time,8,5.840011062852454
+Ridge,Elapsed time,9,4.889475681854037
+Ridge,Elapsed time,10,-4.067951242068375
+Ridge,Elapsed time,11,2.837214478192209
+Ridge,Elapsed time,12,-2.7516715919059607
+Ridge,Elapsed time,13,7.80427543379642
+Ridge,Elapsed time,14,-0.17077166264937205
+Ridge,Elapsed time,15,8.891928244677842
+Ridge,Elapsed time,16,7.772213928686483
+Ridge,Elapsed time,17,-3.481659376930452
+Ridge,Elapsed time,18,3.8110259014923713
+Ridge,Elapsed time,19,8.180206915950862
+Ridge,Elapsed time,20,-0.17920869662020777
+Ridge,Elapsed time,21,7.895751774491714
+Ridge,Elapsed time,22,6.094156448487638
+Ridge,Elapsed time,23,8.040230506391595
+Ridge,Elapsed time,24,-9.405507545877185
+Ridge,Elapsed time,25,7.187524009329422
+Ridge,Elapsed time,26,10.054362027041975
+Ridge,Elapsed time,27,1.6274124029990844
+Ridge,Elapsed time,28,-1.3294278163538138
+Ridge,Elapsed time,29,8.564624856761611
+Ridge,Elapsed time,30,10.544013211953029

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "input_rows_checked": 703,
+  "test_days_checked": 366,
+  "cv_candidates_checked": 8,
+  "chronological_folds_checked": 3,
+  "importance_groups_checked": 5,
+  "bootstrap_draws_checked": 2000,
+  "scope": "Source-based lags and rolling windows, all forecast metrics, chronology, selection, permutation aggregation and independent percentile interpolation."
+}
